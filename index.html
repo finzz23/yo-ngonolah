@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For You</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: Georgia, "Times New Roman", serif;
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at 50% 35%,
+                    #243b68 0%,
+                    #111b3b 35%,
+                    #050817 75%
+                );
+        }
+
+        /* =========================
+           BINTANG
+        ========================= */
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+
+            background-image:
+                radial-gradient(2px 2px at 8% 15%, white, transparent),
+                radial-gradient(1px 1px at 15% 65%, white, transparent),
+                radial-gradient(2px 2px at 25% 25%, white, transparent),
+                radial-gradient(1px 1px at 32% 80%, white, transparent),
+                radial-gradient(2px 2px at 42% 12%, white, transparent),
+                radial-gradient(1px 1px at 50% 55%, white, transparent),
+                radial-gradient(2px 2px at 61% 22%, white, transparent),
+                radial-gradient(1px 1px at 70% 70%, white, transparent),
+                radial-gradient(2px 2px at 78% 35%, white, transparent),
+                radial-gradient(1px 1px at 88% 15%, white, transparent),
+                radial-gradient(2px 2px at 94% 65%, white, transparent);
+
+            animation: twinkle 4s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.45;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* =========================
+           BULAN
+        ========================= */
+
+        .moon {
+            position: fixed;
+
+            top: 9%;
+            left: 50%;
+
+            width: 80px;
+            height: 80px;
+
+            transform: translateX(-50%);
+
+            border-radius: 50%;
+
+            background: #fff8df;
+
+            box-shadow:
+                0 0 20px #fff8df,
+                0 0 50px rgba(255, 248, 223, 0.45);
+
+            z-index: 2;
+        }
+
+        .moon::after {
+            content: "";
+
+            position: absolute;
+
+            width: 80px;
+            height: 80px;
+
+            top: -8px;
+            left: 22px;
+
+            border-radius: 50%;
+
+            background: #101a39;
+        }
+
+        /* =========================
+           KONTEN
+        ========================= */
+
+        .container {
+            position: relative;
+
+            z-index: 10;
+
+            width: 100%;
+            height: 100vh;
+
+            padding: 25px;
+
+            display: flex;
+            flex-direction: column;
+
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+        }
+
+        .small-title {
+            margin-bottom: 20px;
+
+            font-family: "Brush Script MT", cursive;
+
+            font-size: clamp(28px, 5vw, 42px);
+
+            color: #ff9fc5;
+
+            text-shadow:
+                0 0 10px #ff75ad,
+                0 0 25px #ff75ad,
+                0 0 45px rgba(255, 117, 173, 0.6);
+
+            opacity: 0;
+
+            animation:
+                fadeIn 2s ease forwards;
+        }
+
+        h1 {
+            max-width: 950px;
+
+            font-size: clamp(42px, 7vw, 90px);
+
+            line-height: 1.08;
+
+            font-weight: normal;
+
+            color: white;
+
+            text-shadow:
+                0 0 10px white,
+                0 0 25px rgba(255, 255, 255, 0.7),
+                0 0 50px rgba(255, 120, 180, 0.5);
+
+            opacity: 0;
+
+            animation:
+                fadeIn 2s 0.8s ease forwards;
+        }
+
+        .line {
+            width: 350px;
+            max-width: 80%;
+
+            height: 1px;
+
+            margin: 30px 0;
+
+            background:
+                linear-gradient(
+                    to right,
+                    transparent,
+                    #ff9fc5,
+                    transparent
+                );
+
+            box-shadow:
+                0 0 10px #ff9fc5;
+
+            opacity: 0;
+
+            animation:
+                fadeIn 2s 1.6s ease forwards;
+        }
+
+        .message {
+            max-width: 650px;
+
+            font-family: Arial, sans-serif;
+
+            font-size: clamp(15px, 2vw, 19px);
+
+            line-height: 1.8;
+
+            color: #eeeeee;
+
+            opacity: 0;
+
+            animation:
+                fadeIn 2s 2.2s ease forwards;
+        }
+
+        /* =========================
+           PETUNJUK KLIK
+        ========================= */
+
+        .tap {
+            margin-top: 35px;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 15px;
+
+            color: #ffc4da;
+
+            opacity: 0;
+
+            animation:
+                fadeIn 2s 3s ease forwards,
+                pulse 2s 5s infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* =========================
+           KELopak
+        ========================= */
+
+        .petal {
+            position: fixed;
+
+            top: -30px;
+
+            width: 12px;
+            height: 18px;
+
+            background: #ff9fc5;
+
+            border-radius: 100% 0 100% 0;
+
+            opacity: 0.7;
+
+            z-index: 5;
+
+            pointer-events: none;
+
+            animation:
+                fall linear forwards;
+        }
+
+        @keyframes fall {
+
+            0% {
+                transform:
+                    translateY(-30px)
+                    translateX(0)
+                    rotate(0deg);
+            }
+
+            50% {
+                transform:
+                    translateY(50vh)
+                    translateX(80px)
+                    rotate(180deg);
+            }
+
+            100% {
+                transform:
+                    translateY(110vh)
+                    translateX(-100px)
+                    rotate(360deg);
+            }
+        }
+
+        /* =========================
+           FADE IN
+        ========================= */
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+        /* =========================
+           OVERLAY MUSIK
+        ========================= */
+
+        .music-overlay {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 100;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            background:
+                rgba(3, 6, 20, 0.35);
+
+            backdrop-filter:
+                blur(2px);
+
+            cursor: pointer;
+
+            transition:
+                opacity 0.8s ease;
+        }
+
+        .music-box {
+            padding: 20px 30px;
+
+            border:
+                1px solid
+                rgba(255, 159, 197, 0.6);
+
+            border-radius: 50px;
+
+            background:
+                rgba(255, 120, 170, 0.12);
+
+            box-shadow:
+                0 0 25px
+                rgba(255, 120, 170, 0.35);
+
+            color: white;
+
+            font-family: Arial, sans-serif;
+
+            text-align: center;
+
+            animation:
+                glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+
+            from {
+                box-shadow:
+                    0 0 15px
+                    rgba(255, 120, 170, 0.25);
+            }
+
+            to {
+                box-shadow:
+                    0 0 35px
+                    rgba(255, 120, 170, 0.7);
+            }
+        }
+
+        .music-box span {
+            display: block;
+
+            margin-top: 5px;
+
+            font-size: 13px;
+
+            color: #ffc4da;
+        }
+
+        /* =========================
+           HP
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .moon {
+                top: 7%;
+
+                width: 55px;
+                height: 55px;
+            }
+
+            .moon::after {
+                width: 55px;
+                height: 55px;
+
+                left: 15px;
+            }
+
+            .small-title {
+                margin-bottom: 15px;
+            }
+
+            .line {
+                margin: 20px 0;
+            }
+
+            .message {
+                max-width: 90%;
+            }
+
+            .tap {
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BINTANG -->
+    <div class="stars"></div>
+
+    <!-- BULAN -->
+    <div class="moon"></div>
+
+    <!-- KONTEN UTAMA -->
+    <div class="container">
+
+        <div class="small-title">
+            For You,
+        </div>
+
+        <h1>
+            ywdh sih<br>
+            gitu aja
+        </h1>
+
+        <div class="line"></div>
+
+        <p class="message">
+            Terima kasih sudah buka surat ini 
+            yowes ngono lah.
+        </p>
+
+        <p class="tap">
+            wlee
+        </p>
+
+    </div>
+
+        /* =========================
+           KELopak BUNGA
+        ========================= */
+
+        function createPetal() {
+
+            const petal =
+                document.createElement("div");
+
+            petal.className =
+                "petal";
+
+            petal.style.left =
+                Math.random() * 100 + "vw";
+
+            petal.style.animationDuration =
+                (6 + Math.random() * 8) + "s";
+
+            petal.style.animationDelay =
+                Math.random() * 2 + "s";
+
+            petal.style.opacity =
+                0.3 + Math.random() * 0.6;
+
+            petal.style.transform =
+                `rotate(${Math.random() * 360}deg)`;
+
+            document.body.appendChild(
+                petal
+            );
+
+            setTimeout(
+                function () {
+
+                    petal.remove();
+
+                },
+                16000
+            );
+        }
+
+
+        setInterval(
+            createPetal,
+            600
+        );
+
+
+        /* =========================
+           TAMBAHAN BINTANG RANDOM
+        ========================= */
+
+        function createStar() {
+
+            const star =
+                document.createElement("div");
+
+            star.style.position =
+                "fixed";
+
+            star.style.left =
+                Math.random() * 100 + "vw";
+
+            star.style.top =
+                Math.random() * 70 + "vh";
+
+            star.style.width =
+                Math.random() * 3 + 1 + "px";
+
+            star.style.height =
+                star.style.width;
+
+            star.style.borderRadius =
+                "50%";
+
+            star.style.background =
+                "white";
+
+            star.style.opacity =
+                Math.random();
+
+            star.style.boxShadow =
+                "0 0 8px white";
+
+            star.style.pointerEvents =
+                "none";
+
+            star.style.zIndex =
+                "2";
+
+            document.body.appendChild(
+                star
+            );
+
+            setTimeout(
+                function () {
+
+                    star.remove();
+
+                },
+                5000
+            );
+        }
+
+
+        setInterval(
+            createStar,
+            700
+        );
+
+    </script>
+
+</body>
+</html>
